@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Промокод!</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+    min-height:100vh;
+    font-family:Arial,sans-serif;
+    background:#050505;
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.game{
+    width:calc(100% - 30px);
+    max-width:440px;
+    max-height:94vh;
+    overflow-y:auto;
+    background:#0d0d0d;
+    border:1px solid #333;
+    border-radius:25px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 20px 70px #000;
+}
+
+.logo{
+    font-size:52px;
+    animation:floatLogo 2s ease-in-out infinite;
+}
+
+@keyframes floatLogo{
+    50%{transform:translateY(-7px) rotate(3deg)}
+}
+
+h1{font-size:35px;margin-top:4px}
+
+.subtitle{
+    color:#888;
+    margin:8px 0 22px;
+}
+
+.balance{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-bottom:12px;
+}
+
+.balance-card{
+    background:#171717;
+    border:1px solid #292929;
+    border-radius:16px;
+    padding:13px;
+}
+
+.icon{font-size:24px}
+.number{font-size:22px;font-weight:bold}
+.label{font-size:12px;color:#777}
+
+.input{
+    width:100%;
+    height:55px;
+    background:#090909;
+    color:#fff;
+    border:1px solid #333;
+    border-radius:14px;
+    outline:none;
+    text-align:center;
+    font-size:16px;
+    margin-bottom:10px;
+}
+
+.input:focus{
+    border-color:#aaa;
+    box-shadow:0 0 20px rgba(255,255,255,.08);
+}
+
+button{
+    width:100%;
+    min-height:52px;
+    border:0;
+    border-radius:14px;
+    background:#fff;
+    color:#000;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.2s;
+}
+
+button:hover{transform:translateY(-2px)}
+button:active{transform:scale(.97)}
+
+.shop-button{
+    margin-top:10px;
+    background:#181818;
+    color:#fff;
+    border:1px solid #333;
+}
+
+.message{
+    min-height:25px;
+    margin-top:12px;
+    font-size:14px;
+    font-weight:bold;
+}
+
+.success{color:#fff}
+.error{color:#aaa}
+
+.reward{
+    display:none;
+    margin-top:12px;
+    padding:15px;
+    background:#171717;
+    border:1px solid #333;
+    border-radius:15px;
+}
+
+.reward-text{
+    color:#aaa;
+    margin-top:5px;
+}
+
+.info{
+    margin-top:15px;
+    padding:13px;
+    background:#101010;
+    border:1px solid #222;
+    border-radius:14px;
+    color:#777;
+    font-size:12px;
+    line-height:1.5;
+}
+
+/* МАГАЗИН */
+
+#shopScreen{display:none}
+
+.shop-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.shop-header h2{font-size:23px}
+
+.back{
+    width:auto;
+    min-height:40px;
+    padding:8px 12px;
+    background:#181818;
+    color:#fff;
+    border:1px solid #333;
+}
+
+.shop-balance{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-bottom:10px;
+}
+
+.shop-balance div{
+    background:#171717;
+    padding:11px;
+    border-radius:13px;
+}
+
+.skin{
+    position:relative;
+    margin-top:10px;
+    padding:13px;
+    background:#111;
+    border:1px solid #292929;
+    border-radius:16px;
+    overflow:hidden;
+}
+
+.skin-preview{
+    height:100px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#080808;
+    border-radius:12px;
+    font-size:55px;
+}
+
+.skin-name{
+    margin-top:8px;
+    font-weight:bold;
+}
+
+.skin-desc{
+    color:#777;
+    font-size:12px;
+    margin:4px 0 9px;
+}
+
+.skin button{min-height:42px}
+
+/* АНИМАЦИИ */
+
+.skin-gold{animation:goldPulse 1.4s infinite}
+@keyframes goldPulse{
+    50%{filter:brightness(1.6);text-shadow:0 0 25px gold}
+}
+
+.skin-diamond{animation:diamond 1s infinite alternate}
+@keyframes diamond{
+    to{transform:scale(1.08) rotate(4deg);filter:brightness(1.7)}
+}
+
+.skin-fire{animation:fire .25s infinite alternate}
+@keyframes fire{
+    from{transform:translateY(2px)}
+    to{transform:translateY(-5px) scale(1.05)}
+}
+
+.skin-space{animation:space 3s linear infinite}
+@keyframes space{to{transform:rotate(360deg)}}
+
+.skin-rainbow{animation:rainbow 2s linear infinite}
+@keyframes rainbow{
+    0%{filter:hue-rotate(0deg)}
+    100%{filter:hue-rotate(360deg)}
+}
+
+.skin-lightning{animation:lightning 1.3s infinite}
+@keyframes lightning{
+    0%,80%,100%{filter:none}
+    82%,88%{filter:brightness(3)}
+    85%,90%{filter:none}
+}
+
+.skin-ice{animation:ice 2s infinite alternate}
+@keyframes ice{
+    to{filter:brightness(1.5);transform:scale(1.04)}
+}
+
+.skin-shadow{animation:shadow 2s infinite alternate}
+@keyframes shadow{
+    to{opacity:.45;transform:translateX(8px)}
+}
+
+.skin-neon{animation:neon 1s infinite alternate}
+@keyframes neon{
+    to{text-shadow:0 0 5px #fff,0 0 15px #fff,0 0 30px #aaa}
+}
+
+.skin-ghost{animation:ghost 2s infinite ease-in-out}
+@keyframes ghost{
+    50%{transform:translateY(-12px);opacity:.5}
+}
+
+.skin-robot{animation:robot .7s infinite alternate}
+@keyframes robot{
+    to{transform:translateX(4px)}
+}
+
+.skin-volcano{animation:volcano .4s infinite alternate}
+@keyframes volcano{
+    to{transform:translateY(-4px) scale(1.05);filter:brightness(1.4)}
+}
+
+.skin-moon{animation:moon 3s infinite ease-in-out}
+@keyframes moon{
+    50%{transform:translateY(-8px);filter:brightness(1.5)}
+}
+
+.skin-sticker{animation:sticker .8s infinite alternate}
+@keyframes sticker{
+    to{transform:rotate(-5deg) scale(1.05)}
+}
+
+/* СЦЕНЫ */
+
+.overlay{
+    position:fixed;
+    inset:0;
+    z-index:5000;
+    display:none;
+    overflow:hidden;
+}
+
+.overlay.show{
+    display:flex;
+}
+
+/* 67 */
+
+#meme67{
+    background:#000;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+.hands67{
+    display:flex;
+    gap:35px;
+}
+
+.hand{
+    position:relative;
+    width:85px;
+    height:110px;
+    animation:hand .5s infinite alternate;
+}
+
+.hand:nth-child(2){animation-delay:.15s}
+
+.palm{
+    position:absolute;
+    bottom:0;
+    left:13px;
+    width:60px;
+    height:68px;
+    background:#eee;
+    border:3px solid #777;
+    border-radius:35px 35px 25px 25px;
+}
+
+.finger{
+    position:absolute;
+    width:16px;
+    height:55px;
+    background:#eee;
+    border:3px solid #777;
+    border-radius:12px;
+}
+
+.f1{left:14px;bottom:50px;transform:rotate(-8deg)}
+.f2{left:30px;bottom:62px}
+.f3{left:46px;bottom:61px}
+.f4{left:61px;bottom:51px;transform:rotate(8deg)}
+
+.hand67{
+    font-size:80px;
+    font-weight:900;
+    margin-top:10px;
+}
+
+@keyframes hand{
+    from{transform:rotate(-7deg) translateY(5px)}
+    to{transform:rotate(7deg) translateY(-5px)}
+}
+
+/* 52 */
+
+#number52{
+    background:radial-gradient(circle,#333,#050505);
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+.big52{
+    font-size:85px;
+    font-weight:900;
+    margin-top:15px;
+}
+
+/* ЛЕТО */
+
+#summer{
+    background:linear-gradient(#45cfff 0 64%,#42bd45 64%);
+}
+
+.sun{
+    position:absolute;
+    top:55px;
+    right:45px;
+    width:110px;
+    height:110px;
+    background:#fff36b;
+    border-radius:50%;
+    box-shadow:0 0 55px #fff36b;
+}
+
+.scene-title{
+    position:absolute;
+    top:25px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:38px;
+    font-weight:900;
+    z-index:10;
+}
+
+.tree{
+    position:absolute;
+    bottom:23%;
+    left:12%;
+    font-size:70px;
+}
+
+.trunk{
+    width:38px;
+    height:100px;
+    background:#754927;
+    margin:auto;
+}
+
+.grass{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    height:37%;
+    background:#39aa3d;
+}
+
+/* ЗИМА */
+
+#winter{
+    background:linear-gradient(#173354 0 65%,#eefaff 65%);
+    justify-content:center;
+    align-items:center;
+}
+
+.snow{
+    position:absolute;
+    inset:0;
+    background-image:radial-gradient(circle,#fff 0 2px,transparent 3px);
+    background-size:45px 45px;
+    animation:snow 3s linear infinite;
+}
+
+.snowman{font-size:150px;z-index:5}
+
+.snowtree{
+    position:absolute;
+    right:8%;
+    bottom:20%;
+    font-size:170px;
+    z-index:5;
+}
+
+@keyframes snow{
+    to{background-position:30px 100px}
+}
+
+/* ТОРНАДО */
+
+#tornado{
+    background:radial-gradient(circle,#555,#000);
+    justify-content:center;
+    align-items:center;
+}
+
+.tornado{
+    position:absolute;
+    width:430px;
+    height:430px;
+    border:28px solid rgba(255,255,255,.3);
+    border-right-color:#fff;
+    border-radius:50%;
+    animation:spin .5s linear infinite;
+}
+
+.tornado.two{
+    width:280px;
+    height:280px;
+    animation-duration:.35s;
+}
+
+.tornado-title{
+    z-index:5;
+    font-size:45px;
+    font-weight:900;
+}
+
+@keyframes spin{
+    to{transform:rotate(360deg)}
+}
+
+/* ВЕТЕР */
+
+#wind{
+    background:linear-gradient(#bdeaff,#eefaff);
+    justify-content:center;
+    align-items:center;
+}
+
+.wind-title{
+    position:absolute;
+    top:30px;
+    font-size:40px;
+    font-weight:900;
+    color:#234;
+}
+
+.person{
+    font-size:100px;
+    animation:fly 3s forwards;
+}
+
+@keyframes fly{
+    0%{transform:translateX(0) rotate(0)}
+    100%{transform:translateX(700px) rotate(180deg)}
+}
+
+/* КОТИК */
+
+#cat{
+    background:linear-gradient(#303c48 0 65%,#222 65%);
+    justify-content:center;
+    align-items:center;
+}
+
+.cat-title{
+    position:absolute;
+    top:30px;
+    font-size:30px;
+    font-weight:900;
+}
+
+.cat-icon{
+    font-size:120px;
+    animation:bounce .6s infinite alternate;
+}
+
+.fish{
+    position:absolute;
+    font-size:50px;
+    animation:eat 2s infinite;
+}
+
+@keyframes bounce{
+    to{transform:translateY(-10px)}
+}
+
+@keyframes eat{
+    0%{transform:translateX(100px)}
+    55%{transform:translateX(0)}
+    70%{transform:scale(.5)}
+    100%{transform:translateX(100px)}
+}
+
+/* ОСЕНЬ */
+
+#autumn{
+    background:linear-gradient(#68747c 0 65%,#76563c 65%);
+    justify-content:center;
+    align-items:center;
+}
+
+.rain{
+    position:absolute;
+    inset:0;
+    background-image:repeating-linear-gradient(
+        110deg,
+        transparent 0 15px,
+        rgba(255,255,255,.5) 16px,
+        transparent 17px
+    );
+    background-size:30px 45px;
+    animation:rain .4s linear infinite;
+}
+
+.autumn-leaves{
+    position:absolute;
+    bottom:17%;
+    font-size:45px;
+    letter-spacing:20px;
+    animation:leaves 2s infinite alternate;
+}
+
+@keyframes rain{
+    to{background-position:-30px 45px}
+}
+
+@keyframes leaves{
+    to{transform:translateX(80px) rotate(15deg)}
+}
+
+/* ВЕСНА */
+
+#spring{
+    background:linear-gradient(#80dcff 0 63%,#55bd4d 63%);
+    justify-content:center;
+    align-items:center;
+}
+
+.spring-sun{
+    position:absolute;
+    top:55px;
+    right:50px;
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    background:#ffe766;
+    box-shadow:0 0 45px #ffe766;
+}
+
+.girl{
+    font-size:120px;
+    z-index:5;
+    animation:walk 1s infinite alternate;
+}
+
+.flowers{
+    position:absolute;
+    bottom:25%;
+    font-size:40px;
+    letter-spacing:15px;
+}
+
+@keyframes walk{
+    from{transform:translateX(-20px)}
+    to{transform:translateX(20px)}
+}
+
+/* ВЗЛОМКА */
+
+#hack{
+    background:#020b05;
+    color:#00ff70;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    font-family:monospace;
+}
+
+.matrix{
+    position:absolute;
+    inset:0;
+    opacity:.2;
+    font-size:18px;
+    line-height:1.5;
+    overflow:hidden;
+    animation:matrix 2s linear infinite;
+}
+
+.hack-title{
+    z-index:5;
+    font-size:45px;
+    font-weight:900;
+}
+
+@keyframes matrix{
+    to{transform:translateY(-100px)}
+}
+
+/* ТЕЛЕФОН */
+
+#phone{
+    background:#050505;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    gap:18px;
+}
+
+.phone{
+    width:230px;
+    height:420px;
+    padding:9px;
+    border:4px solid #555;
+    border-radius:32px;
+    background:#171717;
+    animation:phoneShake .15s infinite alternate;
+}
+
+.phone-screen{
+    position:relative;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    border-radius:23px;
+    background:linear-gradient(135deg,#18314d,#3c1d49);
+}
+
+.phone-time{
+    padding:20px;
+    font-size:25px;
+    font-weight:bold;
+}
+
+.apps{
+    padding:35px 15px;
+    font-size:34px;
+    line-height:2;
+}
+
+.crack{
+    position:absolute;
+    width:3px;
+    background:#fff;
+    box-shadow:0 0 8px #fff;
+    transform-origin:top;
+}
+
+.c1{
+    height:300px;
+    top:0;
+    left:52%;
+    transform:rotate(25deg);
+}
+
+.c2{
+    height:180px;
+    top:110px;
+    left:52%;
+    transform:rotate(-45deg);
+}
+
+.c3{
+    height:170px;
+    top:150px;
+    left:52%;
+    transform:rotate(65deg);
+}
+
+.phone-text{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:25px;
+    font-weight:900;
+}
+
+.phone-title{
+    font-size:28px;
+    font-weight:900;
+}
+
+@keyframes phoneShake{
+    from{transform:rotate(-1deg)}
+    to{transform:rotate(1deg)}
+}
+
+/* АДМИН */
+
+#admin{
+    background:rgba(0,0,0,.96);
+    justify-content:center;
+    align-items:center;
+}
+
+.admin-box{
+    width:min(380px,calc(100% - 30px));
+    padding:25px;
+    background:#101010;
+    border:1px solid #555;
+    border-radius:20px;
+}
+
+.admin-title{
+    font-size:28px;
+    font-weight:900;
+}
+
+.admin-status{
+    color:#6f6;
+    margin:8px 0 15px;
+}
+
+.admin-info div{
+    padding:11px;
+    margin:6px 0;
+    background:#181818;
+    border-radius:11px;
+}
+
+.admin-box button{margin-top:8px}
+
+.admin-close{
+    background:#222;
+    color:#fff;
+    border:1px solid #444;
+}
+
+/* БАН */
+
+#ban{
+    background:radial-gradient(circle,#450000,#080000);
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.ban-box{
+    width:min(430px,100%);
+    padding:30px 20px;
+    background:#120000;
+    border:2px solid #f22;
+    border-radius:20px;
+}
+
+.ban-title{
+    color:#f22;
+    font-size:32px;
+    font-weight:900;
+}
+
+.ban-text{
+    margin-top:15px;
+    line-height:1.5;
+}
+
+.ban-code{
+    margin-top:15px;
+    padding:13px;
+    background:#250000;
+    border:1px solid #f33;
+    border-radius:12px;
+    color:#f55;
+    font-weight:bold;
+}
+
+#unlockArea{
+    position:fixed;
+    z-index:9000;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+    width:min(430px,calc(100% - 30px));
+    display:none;
+}
+
+#unlockArea.show{display:block}
+
+#unlockInput{
+    width:100%;
+    height:53px;
+    background:#080808;
+    border:2px solid #f33;
+    border-radius:13px;
+    color:#fff;
+    text-align:center;
+    font-size:16px;
+}
+
+#unlockButton{
+    margin-top:7px;
+    background:#e22;
+    color:#fff;
+}
+
+.shake{animation:shake .4s}
+
+@keyframes shake{
+    25%{transform:translateX(-7px)}
+    50%{transform:translateX(7px)}
+    75%{transform:translateX(-5px)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="game" id="game">
+
+<!-- ГЛАВНЫЙ ЭКРАН -->
+
+<div id="mainScreen">
+
+<div class="logo">🎟️</div>
+<h1>Промокод!</h1>
+
+<div class="subtitle">
+Введи код и получи награду 🎁
+</div>
+
+<div class="balance">
+
+<div class="balance-card">
+<div class="icon">🪙</div>
+<div class="number" id="coins">0</div>
+<div class="label">Монеты</div>
+</div>
+
+<div class="balance-card">
+<div class="icon">💎</div>
+<div class="number" id="gems">0</div>
+<div class="label">Кристаллы</div>
+</div>
+
+</div>
+
+<input
+id="promoInput"
+class="input"
+placeholder="Введи промокод..."
+autocomplete="off"
+>
+
+<button id="activate">
+АКТИВИРОВАТЬ
+</button>
+
+<div id="message" class="message"></div>
+
+<div id="reward" class="reward">
+<div>🎉 Награда получена!</div>
+<div id="rewardText" class="reward-text"></div>
+</div>
+
+<button id="shopButton" class="shop-button">
+🛒 МАГАЗИН СКИНОВ
+</button>
+
+<div class="info">
+🔎 Ищите коды в нашем Telegram-Канале:
+<br>
+<b>Arni Games!</b>
+<br><br>
+Каждый обычный код можно использовать только один раз.
+</div>
+
+</div>
+
+
+<!-- МАГАЗИН -->
+
+<div id="shopScreen">
+
+<div class="shop-header">
+<h2>🎨 Магазин скинов</h2>
+<button class="back" id="back">← НАЗАД</button>
+</div>
+
+<div class="shop-balance">
+<div>🪙 <span id="shopCoins">0</span></div>
+<div>💎 <span id="shopGems">0</span></div>
+</div>
+
+<div id="skins"></div>
+
+</div>
+
+</div>
+
+
+<!-- 67 -->
+
+<div id="meme67" class="overlay">
+
+<div class="hands67">
+
+<div class="hand">
+<span class="finger f1"></span>
+<span class="finger f2"></span>
+<span class="finger f3"></span>
+<span class="finger f4"></span>
+<span class="palm"></span>
+</div>
+
+<div class="hand">
+<span class="finger f1"></span>
+<span class="finger f2"></span>
+<span class="finger f3"></span>
+<span class="finger f4"></span>
+<span class="palm"></span>
+</div>
+
+</div>
+
+<div class="hand67">6 7</div>
+
+</div>
+
+
+<!-- 52 -->
+
+<div id="number52" class="overlay">
+
+<div class="scene-title">ЧИСЛО 52!</div>
+
+<div class="hands67">
+
+<div class="hand">
+<span class="finger f1"></span>
+<span class="finger f2"></span>
+<span class="finger f3"></span>
+<span class="palm"></span>
+</div>
+
+<div class="hand">
+<span class="finger f1"></span>
+<span class="finger f2"></span>
+<span class="finger f3"></span>
+<span class="palm"></span>
+</div>
+
+</div>
+
+<div class="big52">52</div>
+
+</div>
+
+
+<!-- ЛЕТО -->
+
+<div id="summer" class="overlay">
+
+<div class="scene-title">☀️ ЛЕТО!</div>
+
+<div class="sun"></div>
+
+<div class="tree">
+<div>🍎🍃🍎</div>
+<div>🍃🍎🍃</div>
+<div>🍎🍃🍎</div>
+<div class="trunk"></div>
+</div>
+
+<div class="grass"></div>
+
+</div>
+
+
+<!-- ЗИМА -->
+
+<div id="winter" class="overlay">
+
+<div class="scene-title">❄️ ЗИМА!</div>
+
+<div class="snow"></div>
+
+<div class="snowman">⛄</div>
+
+<div class="snowtree">🎄</div>
+
+</div>
+
+
+<!-- ТОРНАДО -->
+
+<div id="tornado" class="overlay">
+
+<div class="tornado"></div>
+<div class="tornado two"></div>
+
+<div class="tornado-title">
+🌪️ ТОРНАДО!
+</div>
+
+</div>
+
+
+<!-- ВЕТЕР -->
+
+<div id="wind" class="overlay">
+
+<div class="wind-title">🌬️ ВЕТЕР!</div>
+<div class="person">🧍</div>
+
+</div>
+
+
+<!-- КОТИК -->
+
+<div id="cat" class="overlay">
+
+<div class="cat-title">
+🐱 КОТИК КУШАЕТ РЫБУ! 🐟
+</div>
+
+<div class="cat-icon">🐱</div>
+<div class="fish">🐟</div>
+
+</div>
+
+
+<!-- ОСЕНЬ -->
+
+<div id="autumn" class="overlay">
+
+<div class="scene-title">🍂 ОСЕНЬ 🍂</div>
+
+<div class="rain"></div>
+
+<div class="autumn-leaves">
+🍂 🍁 🍂 🍁 🍂 🍁
+</div>
+
+</div>
+
+
+<!-- ВЕСНА -->
+
+<div id="spring" class="overlay">
+
+<div class="scene-title">
+🌸 ВЕСНА! 🌸
+</div>
+
+<div class="spring-sun"></div>
+
+<div class="girl">👧</div>
+
+<div class="flowers">
+🌷 🌼 🌸 🌷 🌼 🌸
+</div>
+
+</div>
+
+
+<!-- ВЗЛОМКА -->
+
+<div id="hack" class="overlay">
+
+<div class="matrix" id="matrix"></div>
+
+<div style="z-index:5;font-size:80px">🔓</div>
+
+<div class="hack-title">ВЗЛОМКА!</div>
+
+<div style="z-index:5;margin-top:10px">
+⚡ Секретный игровой режим ⚡
+</div>
+
+</div>
+
+
+<!-- ТЕЛЕФОН -->
+
+<div id="phone" class="overlay">
+
+<div class="phone">
+
+<div class="phone-screen">
+
+<div class="phone-time">12:67</div>
+
+<div class="apps">
+📱 📨 🌐 🎮<br>
+📷 🎵 ⚙️ ⭐
+</div>
+
+<div class="crack c1"></div>
+<div class="crack c2"></div>
+<div class="crack c3"></div>
+
+<div class="phone-text">
+⚡ ТРЕСК! ⚡
+</div>
+
+</div>
+</div>
+
+<div class="phone-title">
+📱 ТЕЛЕФОН ТРЕСНУЛ!
+</div>
+
+</div>
+
+
+<!-- АДМИН -->
+
+<div id="admin" class="overlay">
+
+<div class="admin-box">
+
+<div class="admin-title">
+🛠️ АДМИН-ПАНЕЛЬ
+</div>
+
+<div class="admin-status">
+✅ Доступ получен!
+</div>
+
+<div class="admin-info">
+
+<div>
+🪙 Монеты:
+<b id="adminCoins">0</b>
+</div>
+
+<div>
+💎 Кристаллы:
+<b id="adminGems">0</b>
+</div>
+
+</div>
+
+<button id="addCoins">🪙 +1000 МОНЕТ</button>
+<button id="addGems">💎 +100 КРИСТАЛЛОВ</button>
+
+<button class="admin-close" id="closeAdmin">
+ЗАКРЫТЬ
+</button>
+
+</div>
+</div>
+
+
+<!-- БАН -->
+
+<div id="ban" class="overlay">
+
+<div class="ban-box">
+
+<div class="ban-title">
+🚫 ВЫ ЗАБАНЕНЫ!!!
+</div>
+
+<div class="ban-text">
+Вы забанены!!!<br>
+За использование читов!!!
+</div>
+
+<div class="ban-code">
+Для РАЗБЛОКИРОВКИ<br>
+Напишите 12345
+</div>
+
+</div>
+
+</div>
+
+
+<div id="unlockArea">
+
+<input
+id="unlockInput"
+placeholder="Введите код разблокировки..."
+autocomplete="off"
+>
+
+<button id="unlockButton">
+🔓 РАЗБЛОКИРОВАТЬ
+</button>
+
+</div>
+
+
+<script>
+
+/* =========================
+   ДАННЫЕ
+========================= */
+
+let coins=Number(localStorage.getItem("coins"))||0;
+let gems=Number(localStorage.getItem("gems"))||0;
+
+let usedCodes=JSON.parse(
+localStorage.getItem("usedCodes")||"[]"
+);
+
+let ownedSkins=JSON.parse(
+localStorage.getItem("ownedSkins")||
+'["обычный"]'
+);
+
+let selectedSkin=
+localStorage.getItem("selectedSkin")||
+"обычный";
+
+let adminCount=0;
+
+
+/* =========================
+   ПРОМОКОДЫ
+========================= */
+
+const promoCodes={
+
+"АВТОР":{coins:100,gems:0,text:"🪙 +100 монет!"},
+"100%":{coins:0,gems:10,text:"💎 +10 кристаллов!"},
+"МОЙ БРАТ":{coins:500,gems:0,text:"🪙 +500 монет!"},
+"СТАРТ2026":{coins:500,gems:0,text:"🪙 +500 монет!"},
+"СУПЕРПОДАРОК":{coins:0,gems:50,text:"💎 +50 кристаллов!"},
+"СЧАСТЬЕ777":{coins:777,gems:0,text:"🍀 +777 монет!"},
+"МЕГАБОНУС":{coins:1500,gems:0,text:"🪙 +1500 монет!"},
+"НОВИЧОК":{coins:100,gems:25,text:"🎁 +100 монет и +25 кристаллов!"},
+"СЕКРЕТ42":{coins:0,gems:100,text:"💎 +100 кристаллов!"},
+"УЛЬТРА2026":{coins:2500,gems:150,text:"🚀 +2500 монет и +150 кристаллов!"},
+"МАСТЕРКОДОВ":{coins:5000,gems:0,text:"👑 +5000 монет!"},
+"ЗОЛОТОЙ2026":{coins:10000,gems:500,text:"👑 +10000 монет и +500 кристаллов!"},
+"ТАЙНАЯНАГРАДА":{coins:7777,gems:77,text:"🎁 +7777 монет и +77 кристаллов!"},
+"БОНУС100":{coins:100,gems:0,text:"🪙 +100 монет!"},
+"ПОДАРОК":{coins:250,gems:5,text:"🎁 +250 монет и +5 кристаллов!"},
+"АРНИ":{coins:500,gems:10,text:"⭐ +500 монет и +10 кристаллов!"},
+"СУПЕР":{coins:750,gems:20,text:"🚀 +750 монет и +20 кристаллов!"},
+"ЛЕГЕНДА":{coins:1000,gems:30,text:"👑 +1000 монет и +30 кристаллов!"}
+
+};
+
+
+/* =========================
+   СКИНЫ
+========================= */
+
+const skins=[
+
+{
+id:"обычный",
+name:"⚪ Обычный",
+desc:"Стандартный скин",
+icon:"🎟️",
+price:0,
+currency:"coins",
+class:""
+},
+
+{
+id:"золотой",
+name:"🏆 Золотой",
+desc:"Сияет золотым светом",
+icon:"🏆",
+price:1000,
+currency:"coins",
+class:"skin-gold"
+},
+
+{
+id:"бриллиант",
+name:"💎 Бриллиантовый",
+desc:"Редкий сияющий скин",
+icon:"💎",
+price:50,
+currency:"gems",
+class:"skin-diamond"
+},
+
+{
+id:"огонь",
+name:"🔥 Огненный",
+desc:"Пылает и подпрыгивает",
+icon:"🔥",
+price:2500,
+currency:"coins",
+class:"skin-fire"
+},
+
+{
+id:"космос",
+name:"🚀 Космический",
+desc:"Вращается как планета",
+icon:"🚀",
+price:100,
+currency:"gems",
+class:"skin-space"
+},
+
+{
+id:"радуга",
+name:"🌈 Радужный",
+desc:"Постоянно меняет оттенок",
+icon:"🌈",
+price:3500,
+currency:"coins",
+class:"skin-rainbow"
+},
+
+{
+id:"молния",
+name:"⚡ Молниеносный",
+desc:"Вспыхивает молниями",
+icon:"⚡",
+price:75,
+currency:"gems",
+class:"skin-lightning"
+},
+
+{
+id:"лёд",
+name:"❄️ Ледяной",
+desc:"Холодное сияние",
+icon:"❄️",
+price:4000,
+currency:"coins",
+class:"skin-ice"
+},
+
+{
+id:"тень",
+name:"🌑 Тень",
+desc:"Таинственный скин",
+icon:"🌑",
+price:120,
+currency:"gems",
+class:"skin-shadow"
+},
+
+{
+id:"неон",
+name:"✨ Неоновый",
+desc:"Сияет в темноте",
+icon:"✨",
+price:5000,
+currency:"coins",
+class:"skin-neon"
+},
+
+{
+id:"призрак",
+name:"👻 Призрачный",
+desc:"Парит в воздухе",
+icon:"👻",
+price:150,
+currency:"gems",
+class:"skin-ghost"
+},
+
+{
+id:"робот",
+name:"🤖 Робот",
+desc:"Механический скин",
+icon:"🤖",
+price:6500,
+currency:"coins",
+class:"skin-robot"
+},
+
+{
+id:"вулкан",
+name:"🌋 Вулкан",
+desc:"Энергия вулкана",
+icon:"🌋",
+price:200,
+currency:"gems",
+class:"skin-volcano"
+},
+
+{
+id:"луна",
+name:"🌙 Лунный",
+desc:"Лунное сияние",
+icon:"🌙",
+price:8000,
+currency:"coins",
+class:"skin-moon"
+},
+
+{
+id:"стикер",
+name:"😎 Мемный",
+desc:"Прыгает и вращается",
+icon:"😎",
+price:250,
+currency:"gems",
+class:"skin-sticker"
+},
+
+{
+id:"король",
+name:"👑 Королевский",
+desc:"Для настоящего короля",
+icon:"👑",
+price:500,
+currency:"gems",
+class:"skin-gold"
+}
+
+];
+
+
+/* =========================
+   СОХРАНЕНИЕ И ИНТЕРФЕЙС
+========================= */
+
+function save(){
+
+localStorage.setItem("coins",coins);
+localStorage.setItem("gems",gems);
+
+localStorage.setItem(
+"usedCodes",
+JSON.stringify(usedCodes)
+);
+
+localStorage.setItem(
+"ownedSkins",
+JSON.stringify(ownedSkins)
+);
+
+localStorage.setItem(
+"selectedSkin",
+selectedSkin
+);
+
+}
+
+
+function updateBalance(){
+
+document.getElementById("coins").textContent=coins;
+document.getElementById("gems").textContent=gems;
+
+document.getElementById("shopCoins").textContent=coins;
+document.getElementById("shopGems").textContent=gems;
+
+if(document.getElementById("adminCoins"))
+document.getElementById("adminCoins").textContent=coins;
+
+if(document.getElementById("adminGems"))
+document.getElementById("adminGems").textContent=gems;
+
+save();
+
+}
+
+
+/* =========================
+   ИСПРАВЛЕННЫЙ МАГАЗИН
+========================= */
+
+function renderSkins(){
+
+const box=document.getElementById("skins");
+
+box.innerHTML="";
+
+skins.forEach(skin=>{
+
+const owned=ownedSkins.includes(skin.id);
+const selected=selectedSkin===skin.id;
+
+const card=document.createElement("div");
+card.className="skin";
+
+const buttonText=
+selected
+?
+"✅ ВЫБРАН"
+:
+owned
+?
+"🎨 ВЫБРАТЬ"
+:
+"КУПИТЬ — "+
+skin.price+
+(skin.currency==="coins"?" 🪙":" 💎");
+
+card.innerHTML=`
+
+<div class="skin-preview">
+<span class="${skin.class}">
+${skin.icon}
+</span>
+</div>
+
+<div class="skin-name">
+${skin.name}
+</div>
+
+<div class="skin-desc">
+${skin.desc}
+</div>
+
+<button class="skin-action">
+${buttonText}
+</button>
+
+`;
+
+const button=
+card.querySelector(".skin-action");
+
+button.onclick=function(){
+
+skinAction(skin);
+
+};
+
+box.appendChild(card);
+
+});
+
+updateBalance();
+
+}
+
+
+/* =========================
+   ПОКУПКА / ВЫБОР
+========================= */
+
+function skinAction(skin){
+
+/* Уже куплен */
+
+if(ownedSkins.includes(skin.id)){
+
+selectedSkin=skin.id;
+
+save();
+
+/*
+ВАЖНО:
+Сразу перерисовываем магазин,
+поэтому кнопка моментально
+становится "ВЫБРАН"
+*/
+
+renderSkins();
+
+showShopMessage(
+"✅ Скин выбран: "+skin.name
+);
+
+return;
+
+}
+
+
+/* Проверка денег */
+
+if(skin.currency==="coins"){
+
+if(coins<skin.price){
+
+showShopMessage(
+"❌ Недостаточно монет!"
+);
+
+return;
+}
+
+coins-=skin.price;
+
+}else{
+
+if(gems<skin.price){
+
+showShopMessage(
+"❌ Недостаточно кристаллов!"
+);
+
+return;
+}
+
+gems-=skin.price;
+
+}
+
+
+/* Покупка */
+
+ownedSkins.push(skin.id);
+selectedSkin=skin.id;
+
+save();
+
+/*
+САМАЯ ВАЖНАЯ ЧАСТЬ:
+обновляем весь интерфейс сразу
+после покупки.
+*/
+
+updateBalance();
+renderSkins();
+
+showShopMessage(
+"🎉 Скин куплен и выбран: "+
+skin.name
+);
+
+}
+
+
+/* Сообщение магазина */
+
+function showShopMessage(text){
+
+let old=
+document.getElementById("shopMessage");
+
+if(!old){
+
+old=document.createElement("div");
+
+old.id="shopMessage";
+
+old.style.marginTop="12px";
+old.style.padding="12px";
+old.style.background="#181818";
+old.style.border="1px solid #333";
+old.style.borderRadius="12px";
+old.style.fontWeight="bold";
+
+document.getElementById("shopScreen")
+.insertBefore(
+old,
+document.getElementById("skins")
+);
+
+}
+
+old.textContent=text;
+
+clearTimeout(window.shopMessageTimer);
+
+window.shopMessageTimer=setTimeout(()=>{
+
+old.textContent="";
+
+},2500);
+
+}
+
+
+/* =========================
+   СЦЕНЫ
+========================= */
+
+function scene(id,time){
+
+const el=document.getElementById(id);
+
+el.classList.remove("show");
+
+void el.offsetWidth;
+
+el.classList.add("show");
+
+setTimeout(()=>{
+el.classList.remove("show");
+},time);
+
+}
+
+
+function makeMatrix(){
+
+let chars="01ABCDEF#$%&<>[]{}";
+let text="";
+
+for(let i=0;i<1200;i++){
+
+text+=chars[
+Math.floor(Math.random()*chars.length)
+];
+
+if(i%60===0)
+text+="\n";
+
+}
+
+document.getElementById("matrix").textContent=text;
+
+}
+
+
+/* =========================
+   ПРОМОКОДЫ
+========================= */
+
+function activateCode(){
+
+const input=document.getElementById("promoInput");
+const message=document.getElementById("message");
+const reward=document.getElementById("reward");
+
+const code=
+input.value.trim().toUpperCase();
+
+message.textContent="";
+message.className="message";
+reward.style.display="none";
+
+
+if(code===""){
+
+message.textContent="⚠️ Введи промокод!";
+message.classList.add("error");
+return;
+
+}
+
+
+/* ЧИТ */
+
+if(code==="ЧИТ1"){
+
+document.getElementById("ban")
+.classList.add("show");
+
+document.getElementById("unlockArea")
+.classList.add("show");
+
+input.value="";
+
+return;
+
+}
+
+
+/* АДМИН */
+
+if(code==="АДМИН666"){
+
+adminCount++;
+
+input.value="";
+
+message.textContent=
+"🔐 Админ-код: "+adminCount+"/3";
+
+message.classList.add("success");
+
+if(adminCount>=3){
+
+adminCount=0;
+openAdmin();
+
+}
+
+return;
+
+}
+
+
+/* ОСОБЫЕ */
+
+if(code==="52"){
+input.value="";
+scene("number52",4000);
+return;
+}
+
+if(code==="67"){
+input.value="";
+scene("meme67",3500);
+return;
+}
+
+if(code==="ЛЕТО"){
+input.value="";
+scene("summer",5500);
+return;
+}
+
+if(code==="ЗИМА"){
+input.value="";
+scene("winter",6000);
+return;
+}
+
+if(code==="ТОРНАДО"){
+input.value="";
+scene("tornado",4000);
+return;
+}
+
+if(code==="ВЕТЕР"){
+input.value="";
+scene("wind",4500);
+return;
+}
+
+if(code==="КОТИК"){
+input.value="";
+scene("cat",5000);
+return;
+}
+
+if(code==="ОСЕНЬ"){
+input.value="";
+scene("autumn",6000);
+return;
+}
+
+if(code==="ВЕСНА"){
+input.value="";
+scene("spring",6000);
+return;
+}
+
+if(code==="ВЗЛОМКА"){
+input.value="";
+makeMatrix();
+scene("hack",5000);
+return;
+}
+
+if(code==="ТЕЛЕФОН"){
+input.value="";
+scene("phone",5000);
+return;
+}
+
+
+/* НЕТ КОДА */
+
+if(!promoCodes[code]){
+
+message.textContent="❌ Неверный промокод!";
+message.classList.add("error");
+
+const game=document.getElementById("game");
+
+game.classList.remove("shake");
+
+void game.offsetWidth;
+
+game.classList.add("shake");
+
+return;
+
+}
+
+
+/* ПОВТОР */
+
+if(usedCodes.includes(code)){
+
+message.textContent=
+"⚠️ Этот код уже использован!";
+
+message.classList.add("error");
+
+return;
+
+}
+
+
+/* НАГРАДА */
+
+const data=promoCodes[code];
+
+coins+=data.coins;
+gems+=data.gems;
+
+usedCodes.push(code);
+
+updateBalance();
+
+message.textContent=
+"✅ ПРОМОКОД АКТИВИРОВАН!";
+
+message.classList.add("success");
+
+document.getElementById("rewardText")
+.textContent=data.text;
+
+reward.style.display="block";
+
+input.value="";
+
+}
+
+
+/* =========================
+   БАН
+========================= */
+
+function unlock(){
+
+const value=
+document.getElementById("unlockInput")
+.value.trim();
+
+if(value==="12345"){
+
+document.getElementById("ban")
+.classList.remove("show");
+
+document.getElementById("unlockArea")
+.classList.remove("show");
+
+document.getElementById("unlockInput")
+.value="";
+
+document.getElementById("message")
+.textContent=
+"✅ Игра разблокирована!";
+
+}else{
+
+alert("❌ Неверный код!");
+
+}
+
+}
+
+
+/* =========================
+   АДМИН
+========================= */
+
+function openAdmin(){
+
+updateBalance();
+
+document.getElementById("admin")
+.classList.add("show");
+
+}
+
+document.getElementById("closeAdmin").onclick=function(){
+
+document.getElementById("admin")
+.classList.remove("show");
+
+};
+
+document.getElementById("addCoins").onclick=function(){
+
+coins+=1000;
+
+updateBalance();
+
+};
+
+document.getElementById("addGems").onclick=function(){
+
+gems+=100;
+
+updateBalance();
+
+};
+
+
+/* =========================
+   МАГАЗИН
+========================= */
+
+document.getElementById("shopButton")
+.onclick=function(){
+
+document.getElementById("mainScreen")
+.style.display="none";
+
+document.getElementById("shopScreen")
+.style.display="block";
+
+renderSkins();
+
+};
+
+document.getElementById("back")
+.onclick=function(){
+
+document.getElementById("shopScreen")
+.style.display="none";
+
+document.getElementById("mainScreen")
+.style.display="block";
+
+updateBalance();
+
+};
+
+
+/* =========================
+   КНОПКИ
+========================= */
+
+document.getElementById("activate")
+.onclick=activateCode;
+
+document.getElementById("promoInput")
+.addEventListener("keydown",function(e){
+
+if(e.key==="Enter")
+activateCode();
+
+});
+
+document.getElementById("unlockButton")
+.onclick=unlock;
+
+document.getElementById("unlockInput")
+.addEventListener("keydown",function(e){
+
+if(e.key==="Enter")
+unlock();
+
+});
+
+
+/* =========================
+   ЗАПУСК
+========================= */
+
+updateBalance();
+renderSkins();
+
+</script>
+
+</body>
+</html>
